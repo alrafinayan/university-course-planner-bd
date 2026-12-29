@@ -1,0 +1,14 @@
+const test=require("node:test"),assert=require("node:assert");
+const L=require("../logic.js");
+test("seed plan validates",()=>{L.SEED.forEach(c=>assert.deepEqual(L.validateCourse(c),[]))});
+test("validation catches bad time and credit",()=>{assert.ok(L.validateCourse({code:"X",title:"Y",credit:9,grade:"A",start:"11:00",end:"10:00"}).length>=2)});
+test("semester GPA excludes completed courses",()=>{const sem=L.semesterGPA(L.SEED);assert.equal(sem.credits,11);assert.ok(sem.gpa>3.4&&sem.gpa<3.8)});
+test("CGPA forecast blends previous record",()=>{const fc=L.forecastCGPA(60,3.4,[{credit:3,grade:"A+",done:false}]);assert.ok(fc>3.4&&fc<3.45)});
+test("clash detection",()=>{const courses=[{code:"A",day:"Sunday",start:"10:00",end:"11:30",done:false},{code:"B",day:"Sunday",start:"11:00",end:"12:00",done:false},{code:"C",day:"Monday",start:"10:00",end:"11:30",done:false}];
+const cl=L.findClashes(courses);assert.equal(cl.length,1);assert.equal(cl[0].b,"B")});
+test("credit load bands",()=>{assert.equal(L.creditLoad([{credit:3,grade:"A",done:false}]).level,"warn");assert.equal(L.creditLoad(Array(5).fill({credit:3,grade:"A",done:false})).level,"ok")});
+test("prerequisite statuses",()=>{const pr=L.missingPrereqs(L.SEED);assert.ok(pr.some(p=>p.code==="CSE 241"&&p.status==="taking-same-semester"));assert.ok(!pr.some(p=>p.code==="CSE 231"))});
+test("weekly schedule sorts by time",()=>{const s=L.weeklySchedule(L.SEED);assert.equal(s.Sunday[0].code,"CSE 231");assert.deepEqual(s.Friday,[])});
+test("grade needed for target",()=>{const n=L.gradeNeeded(0,0,[{credit:3,grade:"A",done:false}],3.5);assert.equal(n.neededGPA,3.5);assert.equal(n.possible,true);
+assert.equal(L.gradeNeeded(100,3.0,[{credit:3,grade:"A",done:false}],4.0).possible,false)});
+test("search courses",()=>{assert.equal(L.searchCourses(L.SEED,"database")[0].code,"CSE 241")});

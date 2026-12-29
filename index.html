@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>University Course Planner BD</title><meta name="description" content="Plan a university semester in Bangladesh: courses with credits and expected grades on the 4.00 scale, semester GPA and CGPA forecast, target-CGPA grade needed, schedule clash and prerequisite warnings, a weekly routine, and JSON import/export."><link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="wrap"><h1>University Course Planner BD</h1><p>Plan a university semester in Bangladesh: courses with credits and expected grades on the 4.00 scale, semester GPA and CGPA forecast, target-CGPA grade needed, schedule clash and prerequisite warnings, a weekly routine, and JSON import/export.</p><nav><button data-tab="dashboard" class="active">Dashboard</button><button data-tab="courses" class="">Courses</button><button data-tab="routine" class="">Weekly Routine</button></nav></div></header>
+<main class="wrap">
+<section class="view active" id="view-dashboard"><div class="grid" id="stats"></div>
+<div class="card"><h2>CGPA forecast</h2><div class="row"><div><label>Credits completed so far</label><input id="prevCredits" type="number" value="60" min="0"></div>
+<div><label>Current CGPA</label><input id="prevCGPA" type="number" step="0.01" value="3.40" min="0" max="4"></div>
+<div><label>Target CGPA</label><input id="targetCGPA" type="number" step="0.01" value="3.50" min="0" max="4"></div></div><div id="forecast"></div></div>
+<div class="grid2"><div class="card"><h2>⚠ Schedule clashes</h2><div id="clashes"></div></div>
+<div class="card"><h2>Prerequisite check</h2><div id="prereqs"></div></div></div></section>
+<section class="view" id="view-courses"><div class="card"><input id="search" placeholder="Search code, title, teacher…"><div id="courseTable"></div>
+<div class="row"><button class="secondary" id="exportBtn">Export plan JSON</button><label>Import <input type="file" id="importFile" accept=".json"></label>
+<button class="secondary" onclick="window.print()">Print plan</button></div></div>
+<div class="card"><h2 id="formTitle">Add course</h2><form id="courseForm"><input type="hidden" id="fId">
+<div class="row"><div><label>Code</label><input id="fCode" placeholder="CSE 231" required></div><div><label>Title</label><input id="fTitle" required></div></div>
+<div class="row"><div><label>Credit</label><input id="fCredit" type="number" step="0.5" value="3" required></div>
+<div><label>Expected grade</label><select id="fGrade"></select></div><div><label>Day</label><select id="fDay"></select></div></div>
+<div class="row"><div><label>Start</label><input id="fStart" type="time" value="10:00"></div><div><label>End</label><input id="fEnd" type="time" value="11:30"></div>
+<div><label>Teacher</label><input id="fTeacher"></div><div><label>Prerequisite code</label><input id="fPrereq" placeholder="CSE 111"></div></div>
+<label><input type="checkbox" id="fDone" style="width:auto"> Already completed (counts as prerequisite, not in this semester)</label><br>
+<button>Save course</button> <button type="button" class="secondary" id="resetForm">Clear</button><p id="formError" style="color:var(--bad)"></p></form></div></section>
+<section class="view" id="view-routine"><div class="card"><h2>Weekly routine</h2><div id="routine"></div></div></section>
+</main><footer>Built by Al Rafi Nayan · Works offline · Your data stays in your browser</footer>
+<div id="toast"></div><script src="logic.js"></script><script src="app.js"></script></body></html>
